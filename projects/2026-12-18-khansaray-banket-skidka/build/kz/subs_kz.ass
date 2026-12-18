@@ -1,0 +1,53 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: KZ,Inter Display Black,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,4.5,2,2,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.47,0:00:01.10,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ТОҚТА, ТОҚТА!
+Dialogue: 1,0:00:01.21,0:00:02.38,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ҚАҢТАР МЕН АҚПАН АЙЫНА
+Dialogue: 1,0:00:02.40,0:00:03.03,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}БАНКЕТ БАҒАСЫ
+Dialogue: 1,0:00:03.05,0:00:03.77,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ТӨМЕНДЕТІЛДІ.
+Dialogue: 1,0:00:03.94,0:00:05.37,KZ,,0,0,0,,{\fad(60,40)\fscx72\fscy90\t(0,100,\fscx83\fscy103)\t(100,180,\fscx81\fscy100)}{\pos(540,1580)}ТОЙҒА НЕГЕ АРТЫҚ ТӨЛЕЙМІЗ ОНДА?
+Dialogue: 1,0:00:05.51,0:00:06.77,KZ,,0,0,0,,{\fad(60,40)\fscx80\fscy90\t(0,100,\fscx91\fscy103)\t(100,180,\fscx89\fscy100)}{\pos(540,1580)}АЛ ҚАНША ҮНЕМДЕУГЕ БОЛАДЫ?
+Dialogue: 1,0:00:07.00,0:00:08.11,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}{\c&H00E5FF&}30%-ҒА{\c&HFFFFFF&} ДЕЙІН.
+Dialogue: 1,0:00:08.28,0:00:10.03,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}{\c&H00E5FF&}30%-ҒА{\c&HFFFFFF&} ДЕЙІН?
+Dialogue: 1,0:00:10.43,0:00:11.90,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ТОЙ — ӨМІР БОЙЫ ЕСТЕ
+Dialogue: 1,0:00:11.92,0:00:12.80,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ҚАЛАТЫН КҮН.
+Dialogue: 1,0:00:12.94,0:00:13.93,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ҮЙЛЕНУ ТОЙЫН,
+Dialogue: 1,0:00:14.00,0:00:14.91,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ҚЫЗ ҰЗАТУДЫ,
+Dialogue: 1,0:00:15.09,0:00:16.36,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}МЕРЕЙТОЙДЫ НЕМЕСЕ
+Dialogue: 1,0:00:16.38,0:00:17.63,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}КОРПОРАТИВТІ ЖОСПАРЛАП
+Dialogue: 1,0:00:17.65,0:00:19.41,KZ,,0,0,0,,{\fad(60,40)\fscx87\fscy90\t(0,100,\fscx99\fscy103)\t(100,180,\fscx97\fscy100)}{\pos(540,1580)}ЖҮРСЕҢІЗ, {\c&H00E5FF&}ХАН САРАЙ{\c&HFFFFFF&} БАНКЕТ
+Dialogue: 1,0:00:19.43,0:00:20.91,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ЗАЛЫ ДӘЛ СІЗДІ КҮТЕДІ.
+Dialogue: 1,0:00:21.05,0:00:22.96,KZ,,0,0,0,,{\fad(60,40)\fscx81\fscy90\t(0,100,\fscx93\fscy103)\t(100,180,\fscx91\fscy100)}{\pos(540,1580)}АЛ ҚАҢТАР МЕН АҚПАН АЙЫНДА
+Dialogue: 1,0:00:22.98,0:00:25.10,KZ,,0,0,0,,{\fad(60,40)\fscx81\fscy90\t(0,100,\fscx92\fscy103)\t(100,180,\fscx90\fscy100)}{\pos(540,1580)}{\c&H00E5FF&}30%-ҒА{\c&HFFFFFF&} ДЕЙІН ЖЕҢІЛДІКТЕР БАР.
+Dialogue: 1,0:00:25.23,0:00:27.17,KZ,,0,0,0,,{\fad(60,40)\fscx83\fscy90\t(0,100,\fscx95\fscy103)\t(100,180,\fscx93\fscy100)}{\pos(540,1580)}МЕРЕКЕҢІЗ АРЗАНЫРАҚ ТҮСЕДІ.
+Dialogue: 1,0:00:27.49,0:00:29.08,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}БИ АЛАҢЫ БАР КЕҢ ЗАЛ,
+Dialogue: 1,0:00:29.11,0:00:30.34,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ЖАРЫҚПЕН БЕЗЕНДІРІЛГЕН
+Dialogue: 1,0:00:30.36,0:00:31.72,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}САХНА, СУРЕТ ПЕН
+Dialogue: 1,0:00:31.74,0:00:33.14,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}БЕЙНЕЛЕРІҢІЗГЕ АРНАЛҒАН
+Dialogue: 1,0:00:33.16,0:00:34.33,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ЕКІ ҮЛКЕН ЭКРАН,
+Dialogue: 1,0:00:34.60,0:00:36.30,KZ,,0,0,0,,{\fad(60,40)\fscx87\fscy90\t(0,100,\fscx99\fscy103)\t(100,180,\fscx97\fscy100)}{\pos(540,1580)}СӘНДІ ЛЮСТРАЛАР МЕН ӘДЕМІ
+Dialogue: 1,0:00:36.32,0:00:37.00,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ИНТЕРЬЕР.
+Dialogue: 1,0:00:37.20,0:00:38.21,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}МҰНДА БИ БИЛЕП,
+Dialogue: 1,0:00:38.23,0:00:39.33,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ЖЫЛЫ ТІЛЕКТЕР АЙТЫП,
+Dialogue: 1,0:00:39.45,0:00:41.47,KZ,,0,0,0,,{\fad(60,40)\fscx84\fscy90\t(0,100,\fscx96\fscy103)\t(100,180,\fscx94\fscy100)}{\pos(540,1580)}МЕРЕКЕНІ ШЫН МӘНІНДЕ ӘДЕМІ
+Dialogue: 1,0:00:41.49,0:00:42.24,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ТОЙЛАЙДЫ.
+Dialogue: 1,0:00:42.56,0:00:43.98,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ӨЗ КҮНІҢІЗДІ ТИІМДІ
+Dialogue: 1,0:00:44.00,0:00:44.96,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ЖАҒДАЙДА БРОНДАП
+Dialogue: 1,0:00:44.98,0:00:45.71,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ҮЛГЕРІҢІЗ.
+Dialogue: 1,0:00:45.89,0:00:48.17,KZ,,0,0,0,,{\fad(60,40)\fscx82\fscy90\t(0,100,\fscx94\fscy103)\t(100,180,\fscx92\fscy100)}{\pos(540,1580)}МЕКЕН-ЖАЙЫМЫЗ: ТӨЛЕ БИ, 128.
+Dialogue: 1,0:00:48.36,0:00:49.47,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}БАТЫРМАНЫ БАСЫП,
+Dialogue: 1,0:00:49.49,0:00:50.87,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}{\c&H00E5FF&}WHATSAPP-ҚА{\c&HFFFFFF&} КҮНІН ЖӘНЕ
+Dialogue: 1,0:00:50.89,0:00:52.22,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ҚОНАҚ САНЫН ЖАЗЫҢЫЗ.
+Dialogue: 1,0:00:52.49,0:00:53.85,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}БІЗ СОЛ КҮННІҢ БОС ЕКЕНІН
+Dialogue: 1,0:00:53.87,0:00:55.34,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}ТЕКСЕРІП, ЖЕҢІЛДІКПЕН
+Dialogue: 1,0:00:55.36,0:00:57.10,KZ,,0,0,0,,{\fad(60,40)\fscx90\fscy90\t(0,100,\fscx103\fscy103)\t(100,180,\fscx100\fscy100)}{\pos(540,1580)}БАҒАСЫН ЕСЕПТЕП БЕРЕМІЗ.
