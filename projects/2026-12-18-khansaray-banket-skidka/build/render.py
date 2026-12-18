@@ -37,9 +37,9 @@ for k,(st,kind,src,sin,z0,z1) in enumerate(T):
         vf=(f"scale=2880:3840:flags=lanczos,crop=2160:3840:360:0,"
             f"zoompan=z='{z0}+({z1}-{z0})*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1")
     elif kind=="m":
-        inp=["-ss",str(sin),"-i",U+src]
-        w=int(round(1080*z0/2))*2
-        vf=f"fps=30,hqdn3d=1.5:1.5:4:4,scale={w}:-2:flags=lanczos,crop=1080:1920,setsar=1,unsharp=5:5:0.7:5:5:0.0"
+        RAW=U+"56bc2eea-IMG_6865.MOV"
+        inp=["-ss",f"{3.71+1.1*sin:.3f}","-i",RAW]
+        vf="setpts=(PTS-STARTPTS)/1.1,fps=30,scale=1080:1920:flags=lanczos,setsar=1,unsharp=5:5:0.3:5:5:0.0"
     else:
         inp=["-ss",str(sin),"-i",U+src]
         vf=f"fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,{SHARP}"
