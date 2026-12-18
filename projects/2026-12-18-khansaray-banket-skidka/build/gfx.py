@@ -101,7 +101,8 @@ def pill(w, h, fill, r=None):
     return p
 c = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
 y = center(c, text_layer("📍 МЕКЕНЖАЙ · АДРЕС".replace("📍 ", ""), font(SB, 36), fill=(255, 255, 255, 255), spacing=4), 0) - 40
-y = center(c, text_layer("ТУРЛЕБЕКОВА, 128", font(BLACK, 104), fill="gold", squeeze=0.85, stroke=3, glow=(255, 190, 80)), y)
+y = center(c, text_layer("ТӨЛЕ БИ, 128", font(BLACK, 110), fill="gold", squeeze=0.85, stroke=3, glow=(255, 190, 80)), y) - 50
+y = center(c, text_layer("УЛ. ТОЛЕ БИ, 128", font(SB, 38), fill=(255, 255, 255, 255), spacing=3), y)
 c.crop((0, 0, W, y)).save(f"{OUT}/address.png")
 
 # ---------- CTA WhatsApp ----------
