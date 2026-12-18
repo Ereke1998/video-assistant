@@ -7,8 +7,8 @@ SHARP="unsharp=5:5:0.55:5:5:0.0"
 MAIN="41c9912f-___.mp4"; FAC="6738cef0-image.jpg"
 END=48.56
 # (start, kind, src, src_in, z0, z1)
-T=[(0.00,"m",MAIN,0.00,1.00,1.02),(0.40,"m",MAIN,0.40,1.20,1.16),(1.25,"m",MAIN,1.25,1.00,1.06),
-   (5.30,"m",MAIN,5.30,1.10,1.14),(10.00,"m",MAIN,10.00,1.00,1.04),(11.50,"m",MAIN,11.50,1.25,1.30),
+T=[(0.00,"m",MAIN,0.00,1.0,1.0),(0.40,"m",MAIN,0.40,1.0,1.0),(1.25,"m",MAIN,1.25,1.0,1.0),
+   (5.30,"m",MAIN,5.30,1.0,1.0),(10.00,"m",MAIN,10.00,1.0,1.0),(11.50,"m",MAIN,11.50,1.0,1.0),
    (13.66,"i","aaff865b-IMG_5239.mp4",2.0,1.0,1.06),
    (15.60,"i","98fafcbb-IMG_5509.mp4",0.0,1.0,1.06),
    (17.45,"i","488d30b9-7098857c8c5a4bb5a18082548c21e1cb.mp4",18.0,1.0,1.04),
@@ -39,7 +39,7 @@ for k,(st,kind,src,sin,z0,z1) in enumerate(T):
     elif kind=="m":
         inp=["-ss",str(sin),"-i",U+src]
         w=int(round(1080*z0/2))*2
-        vf=f"fps=30,scale={w}:-2:flags=lanczos,crop=1080:1920,setsar=1,{SHARP}"
+        vf=f"fps=30,hqdn3d=1.5:1.5:4:4,scale={w}:-2:flags=lanczos,crop=1080:1920,setsar=1,unsharp=5:5:0.7:5:5:0.0"
     else:
         inp=["-ss",str(sin),"-i",U+src]
         vf=f"fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,{SHARP}"
