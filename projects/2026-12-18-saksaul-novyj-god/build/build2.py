@@ -16,12 +16,14 @@ B=[(11.2,12.8,"4ecc86",3.0),
    (31.1,32.7,"545c5d",1.5),(32.8,34.6,"8b662d",6.0),
    (34.7,35.9,"b56a43",3.0),(35.95,37.1,"d13d2f",3.0),(37.15,38.7,"5e32cc",14.0),
    (44.15,45.8,"5ff052",6.0)]
+import os
+if os.environ.get("NOBROLL"): B=[]
 TOT=sum(b-a for _,a,b,_ in P)
 # speaker shots in gaps
 shots=[]; t=0.0; zi=0
 def addsp(a,b):
     global zi
-    n=max(1,round((b-a)/2.3)); d=(b-a)/n
+    n=max(1,round((b-a)/(1.9 if not B else 2.3))); d=(b-a)/n
     for k in range(n):
         shots.append(("sp",a+k*d,a+(k+1)*d,zi)); zi+=1
 for (a,b,c,ss) in B:
@@ -83,7 +85,8 @@ def final(dest):
     starts=[sh[1] for sh in shots if sh[0]=="br"]
     fc=["[1:a]asplit[v1][v2]",
         "[2:a]volume=0.5[m]","[m][v2]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=350[md]",
-        f"[3:a]volume=0.55,asplit={len(starts)}"+"".join(f"[w{i}]" for i in range(len(starts)))]
+        ]
+    if starts: fc.append(f"[3:a]volume=0.55,asplit={len(starts)}"+"".join(f"[w{i}]" for i in range(len(starts))))
     lab=""
     for i,s in enumerate(starts):
         fc.append(f"[w{i}]adelay={int(max(0,s-0.12)*1000)}|{int(max(0,s-0.12)*1000)}[x{i}]"); lab+=f"[x{i}]"
