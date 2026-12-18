@@ -66,13 +66,13 @@ def center(canvas, layer, y):
 H = 640
 c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 y = 0
-l1 = text_layer("ҚАҢТАР–АҚПАН  ·  ЯНВАРЬ–ФЕВРАЛЬ", font(MED, 38), fill=(255, 255, 255, 255), spacing=3)
+l1 = text_layer("ЯНВАРЬ–ФЕВРАЛЬ  ·  ҚАҢТАР–АҚПАН", font(MED, 38), fill=(255, 255, 255, 255), spacing=3)
 y = center(c, l1, y) - 50
 l2 = text_layer("ДО −30%", font(BLACK, 230), fill="gold", squeeze=0.82, stroke=3, glow=(255, 190, 80))
 y = center(c, l2, y) - 75
 l3 = text_layer("НА БАНКЕТЫ · БАНКЕТТЕРГЕ", font(XB, 50), fill="gold", squeeze=0.9, stroke=2)
 y = center(c, l3, y) - 48
-l4 = text_layer("ТОЙ  |  ҚЫЗ ҰЗАТУ  |  ЮБИЛЕЙ  |  КОРПОРАТИВ", font(SB, 33), fill=(255, 255, 255, 255), spacing=1)
+l4 = text_layer("СВАДЬБА  |  ҚЫЗ ҰЗАТУ  |  ЮБИЛЕЙ  |  КОРПОРАТИВ", font(SB, 33), fill=(255, 255, 255, 255), spacing=1)
 y = center(c, l4, y)
 c = c.crop((0, 0, W, y)); c.save(f"{OUT}/plate.png"); print("plate h", y)
 
@@ -100,27 +100,27 @@ def pill(w, h, fill, r=None):
     d.rounded_rectangle((30, 30, 30 + w, 30 + h), r or h // 2, fill=fill)
     return p
 c = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
-y = center(c, text_layer("📍 МЕКЕНЖАЙ · АДРЕС".replace("📍 ", ""), font(SB, 36), fill=(255, 255, 255, 255), spacing=4), 0) - 40
-y = center(c, text_layer("ТӨЛЕ БИ, 128", font(BLACK, 110), fill="gold", squeeze=0.85, stroke=3, glow=(255, 190, 80)), y) - 50
-y = center(c, text_layer("УЛ. ТОЛЕ БИ, 128", font(SB, 38), fill=(255, 255, 255, 255), spacing=3), y)
+y = center(c, text_layer("АДРЕС · МЕКЕНЖАЙ".replace("📍 ", ""), font(SB, 36), fill=(255, 255, 255, 255), spacing=4), 0) - 40
+y = center(c, text_layer("ТОЛЕ БИ, 128", font(BLACK, 110), fill="gold", squeeze=0.85, stroke=3, glow=(255, 190, 80)), y) - 50
+y = center(c, text_layer("ТӨЛЕ БИ, 128", font(SB, 38), fill=(255, 255, 255, 255), spacing=3), y)
 c.crop((0, 0, W, y)).save(f"{OUT}/address.png")
 
 # ---------- CTA WhatsApp ----------
 c = Image.new("RGBA", (W, 520), (0, 0, 0, 0))
 p = pill(880, 150, (37, 211, 102, 255))
-t1 = text_layer("WhatsApp-қа жазыңыз", font(BLACK, 58), fill=(255, 255, 255, 255), shadow=False)
-t2 = text_layer("Пишите в WhatsApp", font(SB, 40), fill=(255, 255, 255, 235), shadow=False)
+t1 = text_layer("Пишите в WhatsApp", font(BLACK, 58), fill=(255, 255, 255, 255), shadow=False)
+t2 = text_layer("WhatsApp-қа жазыңыз", font(SB, 40), fill=(255, 255, 255, 235), shadow=False)
 in_pill(p, [t1, t2], gap=10)
 y = center(c, p, 0) - 20
-y = center(c, text_layer("КҮНІ + ҚОНАҚ САНЫ", font(XB, 52), fill="gold", stroke=2), y) - 50
-y = center(c, text_layer("ДАТА + КОЛИЧЕСТВО ГОСТЕЙ", font(SB, 36), fill=(255, 255, 255, 255), spacing=2), y) - 30
+y = center(c, text_layer("ДАТА + КОЛИЧЕСТВО ГОСТЕЙ", font(XB, 52), fill="gold", stroke=2), y) - 50
+y = center(c, text_layer("КҮНІ + ҚОНАҚ САНЫ", font(SB, 36), fill=(255, 255, 255, 255), spacing=2), y) - 30
 y = center(c, arrow(60), y + 10)
 c.crop((0, 0, W, y)).save(f"{OUT}/cta.png")
 
 # ---------- end card ----------
 c = Image.new("RGBA", (W, 600), (0, 0, 0, 0))
 y = center(c, text_layer("ДО −30%", font(BLACK, 170), fill="gold", squeeze=0.85, stroke=3, glow=(255, 190, 80)), 0) - 60
-y = center(c, text_layer("ҚАҢТАР–АҚПАН · ЯНВАРЬ–ФЕВРАЛЬ", font(XB, 42), fill=(255, 255, 255, 255), spacing=2), y) - 10
+y = center(c, text_layer("ЯНВАРЬ–ФЕВРАЛЬ · ҚАҢТАР–АҚПАН", font(XB, 42), fill=(255, 255, 255, 255), spacing=2), y) - 10
 y = center(c, in_pill(pill(700, 110, (37, 211, 102, 255)), [text_layer("WhatsApp", font(BLACK, 58), fill=(255, 255, 255, 255), shadow=False)]), y)
 y = center(c, arrow(50), y)
 c.crop((0, 0, W, y)).save(f"{OUT}/endcard.png")

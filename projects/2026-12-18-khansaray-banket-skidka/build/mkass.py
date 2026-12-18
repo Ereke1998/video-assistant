@@ -4,7 +4,7 @@ rows=eval(src[src.index("rows = ")+7:src.index("]\ndef t")+1])
 def ts(s): return f"{int(s//3600)}:{int(s//60)%60:02}:{s%60:05.2f}"
 GOLD=r"{\c&H00E5FF&}"
 def hl(txt, base):
-    return re.sub(r"(\S*30%\S*|«?Хан Сарай»?|«?ХАН САРАЙ»?|WhatsApp\S*|ТОҚТА!|СТОП!)", lambda m: GOLD+m.group(1)+"{\\c"+base+"}", txt)
+    return re.sub(r"(\S*30%\S*|«?Хан Сарай»?|«?ХАН САРАЙ»?|WhatsApp\S*|WHATSAPP\S*|ТОҚТА!|СТОП!)", lambda m: GOLD+m.group(1)+"{\\c"+base+"}", txt)
 hdr=r"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -29,7 +29,7 @@ def anim(k):
     return r"{\fad(60,40)\fscx%d\fscy%d\t(0,100,\fscx%d\fscy%d)\t(100,180,\fscx%d\fscy%d)}"%(k*0.9,90,k*1.03,103,k,100)
 ev=[]
 for s_,e_,ru,kz in rows:
-    K=kz.upper(); a=sc(K,FK,1); b=sc(ru,FR)
+    K=ru.upper(); a=sc(K,FK,1); b=sc(kz,FR); kz,ru=ru,kz
     ev.append(f"Dialogue: 1,{ts(s_)},{ts(e_)},KZ,,0,0,0,,{anim(a)}{{\\pos(540,1572)}}"+hl(K,"&HFFFFFF&"))
     ev.append(f"Dialogue: 1,{ts(s_)},{ts(e_)},RU,,0,0,0,,{anim(b)}{{\\pos(540,1584)}}"+ru)
 open(sys.argv[2],"w").write(hdr+"\n".join(ev)+"\n")
