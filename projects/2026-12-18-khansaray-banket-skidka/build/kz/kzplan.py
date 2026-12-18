@@ -74,6 +74,7 @@ for _k in range(len(SHOTS)):
     if _k == 0: TR.append(("fadewhite", 8))
     elif _k == len(SHOTS) - 1: TR.append(("zoomin", 8))
     else: TR.append((_cyc[(_k - 1) % len(_cyc)], 6))
+TR = [(n, ov if n == "fadewhite" else 0) for n, ov in TR]   # only white flashes, other cuts are hard
 CUTS = [round(sh[0] * FPS) for sh in SHOTS]       # cut frame of each insert
 
 # overlay times

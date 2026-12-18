@@ -85,16 +85,29 @@ def render_video():
         run(["ffmpeg", "-v", "error", "-y", *args, "-an", "-vf", vf, "-frames:v", str(n), "-c:v", "libx264",
              "-preset", "ultrafast", "-qp", "0", "-pix_fmt", "yuv420p", "-r", "30", out])
         print(k, TR[k][0], round(st, 2), n, os.path.basename(str(src))[:14], flush=True)
-    # 3) xfade chain
+    # 3) group hard-cut neighbours, then xfade (white flash) only between groups
+    OV = [0] + [TR[k][1] for k in range(len(SHOTS))]
+    groups = [[files[0]]]; first = [0]
+    for i in range(1, len(files)):
+        if OV[i] > 0:
+            groups.append([files[i]]); first.append(i)
+        else:
+            groups[-1].append(files[i])
+    gfiles = []
+    for j, g in enumerate(groups):
+        if len(g) == 1:
+            gfiles.append(g[0]); continue
+        lst = f"{SEGDIR}g{j}.txt"; open(lst, "w").write("\n".join(f"file '{x}'" for x in g) + "\n")
+        out = f"{SEGDIR}grp{j}.mp4"
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out]); gfiles.append(out)
     ins = []
-    for fl in files: ins += ["-i", fl]
+    for fl in gfiles: ins += ["-i", fl]
     parts, prev = [], "0:v"
-    for k in range(len(SHOTS)):
-        name, ov = TR[k]
-        off = (CUTS[k] - ov / 2) / FPS
-        out = f"x{k}"
-        parts.append(f"[{prev}][{k + 1}:v]xfade=transition={name}:duration={ov / FPS:.4f}:offset={off:.4f}[{out}]")
-        prev = out
+    for j in range(1, len(gfiles)):
+        i = first[j]; ov = OV[i]
+        off = (CUTS[i - 1] - ov / 2) / FPS
+        parts.append(f"[{prev}][{j}:v]xfade=transition=fadewhite:duration={ov / FPS:.4f}:offset={off:.4f}[x{j}]")
+        prev = f"x{j}"
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(parts), "-map", f"[{prev}]", "-c:v", "libx264",
          "-preset", "ultrafast", "-qp", "0", "-pix_fmt", "yuv420p", "-r", "30", OUT + "video_tr.mp4"])
 
@@ -121,8 +134,8 @@ def sfx_events():
           ("pop", T_ADDR, -8),
           ("click", T("c", 7.70), -8), ("ding", T("c", 9.00), -10)]
     for k in range(1, len(SHOTS) - 1):                 # soft whooshes on transitions (no ending sounds)
-        if TR[k][0] != "fadewhite":
-            ev.append(("whoosh", CUTS[k] / FPS - 0.12, -15))
+        if TR[k][1] > 0:
+            ev.append(("whoosh", CUTS[k] / FPS - 0.12, -12))
     return ev
 
 def build_audio():
