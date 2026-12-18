@@ -3,7 +3,7 @@ U="/root/.claude/uploads/71f529d4-5de4-50bc-9804-44771ad2f5df/"
 S="/tmp/claude-0/s/127559753884/scratchpad/"
 SEG=S+"seg/"; os.makedirs(SEG,exist_ok=True)
 for f in os.listdir(SEG): os.remove(SEG+f)
-GRADE="eq=saturation=1.08:contrast=1.04,colorbalance=rs=0.03:bs=-0.03:rh=0.02:bh=-0.02"
+SHARP="unsharp=5:5:0.55:5:5:0.0"
 MAIN="41c9912f-___.mp4"; FAC="6738cef0-image.jpg"
 END=48.56
 # (start, kind, src, src_in, z0, z1)
@@ -32,14 +32,19 @@ lst=[]
 for k,(st,kind,src,sin,z0,z1) in enumerate(T):
     en=T[k+1][0] if k+1<len(T) else END
     nf=round(en*30)-round(st*30); d=nf/30
-    zoom=f"scale=w='trunc(1080*({z0}+({z1}-{z0})*t/{d:.3f})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1"
     if kind=="p":
-        inp=["-loop","1","-i",U+src]; vf=f"fps=30,scale=1440:1920,crop=1080:1920:180:0,{zoom},eq=saturation=1.05"
+        inp=["-loop","1","-i",U+src]
+        vf=(f"scale=2880:3840:flags=lanczos,crop=2160:3840:360:0,"
+            f"zoompan=z='{z0}+({z1}-{z0})*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1")
+    elif kind=="m":
+        inp=["-ss",str(sin),"-i",U+src]
+        w=int(round(1080*z0/2))*2
+        vf=f"fps=30,scale={w}:-2:flags=lanczos,crop=1080:1920,setsar=1,{SHARP}"
     else:
         inp=["-ss",str(sin),"-i",U+src]
-        vf=f"fps=30,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{zoom},{GRADE}"
+        vf=f"fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,{SHARP}"
     out=f"{SEG}{k:02d}.mp4"; lst.append(f"file '{out}'")
-    subprocess.run(["ffmpeg","-v","error","-y",*inp,"-an","-vf",vf,"-frames:v",str(nf),"-c:v","libx264","-preset","fast","-crf","16","-pix_fmt","yuv420p","-r","30",out],check=True)
+    subprocess.run(["ffmpeg","-v","error","-y",*inp,"-an","-vf",vf,"-frames:v",str(nf),"-c:v","libx264","-preset","ultrafast","-qp","0","-pix_fmt","yuv420p","-r","30",out],check=True)
     print(k,st,en,nf,src[:12],flush=True)
 open(SEG+"list.txt","w").write("\n".join(lst)+"\n")
 subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",SEG+"list.txt","-c","copy",S+"video_base.mp4"],check=True)
