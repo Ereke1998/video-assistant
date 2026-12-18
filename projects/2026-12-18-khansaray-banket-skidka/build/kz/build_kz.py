@@ -52,37 +52,51 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 GR = "unsharp=5:5:0.3:5:5:0.0"
 def render_video():
     for fn in os.listdir(SEGDIR): os.remove(SEGDIR + fn)
-    items = []   # (start, kind, src, in, z0, z1)
-    # hook segments: video from the same file as the audio
-    for lab in ("h1", "h2", "h3", "h4", "h5"):
-        items.append((TL[lab], "h", F_HOOK, SEG[lab][2], 1.0, 1.0, SEG[lab][3]))
-    for st, src, inp, z0, z1 in SHOTS:
-        items.append((st, "p" if src == "PHOTO" else "i", FAC if src == "PHOTO" else src, inp, z0, z1, None))
-    items.sort(key=lambda x: x[0])
-    lst = []
-    for k, it in enumerate(items):
-        st, kind, src, inp, z0, z1, se = it
-        en = items[k + 1][0] if k + 1 < len(items) else VID_END
-        nf = round(en * FPS) - round(st * FPS)
-        d = nf / FPS
-        zoom = (f"scale=w='trunc(1080*({z0}+({z1}-{z0})*t/{d:.3f})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1")
-        if kind == "p":
-            args = ["-loop", "1", "-i", src]
+    END_F = round(VID_END * FPS)
+    HE = TR[0][1] // 2                                   # hook tail extension (frames) for the first transition
+    # 1) hook: hard jump-cuts, concatenated into one clip
+    hl = []
+    hs_ = [round(TL[l] * FPS) for l in ("h1", "h2", "h3", "h4", "h5")] + [CUTS[0]]
+    for i, lab in enumerate(("h1", "h2", "h3", "h4", "h5")):
+        n = hs_[i + 1] - hs_[i] + (HE if lab == "h5" else 0)
+        out = f"{SEGDIR}h{i}.mp4"; hl.append(f"file '{out}'")
+        vf = f"setpts=(PTS-STARTPTS)/{SP},fps=30,scale=1080:1920:flags=lanczos,setsar=1,unsharp=5:5:0.3:5:5:0.0"
+        run(["ffmpeg", "-v", "error", "-y", "-ss", str(SEG[lab][2]), "-i", F_HOOK, "-an", "-vf", vf, "-frames:v", str(n),
+             "-c:v", "libx264", "-preset", "ultrafast", "-qp", "0", "-pix_fmt", "yuv420p", "-r", "30", out])
+    open(SEGDIR + "hook.txt", "w").write("\n".join(hl) + "\n")
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", SEGDIR + "hook.txt", "-c", "copy", SEGDIR + "00_hook.mp4"])
+    # 2) inserts, each rendered with half of the overlap on both sides
+    files = [SEGDIR + "00_hook.mp4"]
+    for k, (st, src, inp, z0, z1) in enumerate(SHOTS):
+        hs = TR[k][1] // 2
+        he = TR[k + 1][1] // 2 if k + 1 < len(SHOTS) else 0
+        nxt = CUTS[k + 1] if k + 1 < len(SHOTS) else END_F
+        n = nxt - CUTS[k] + hs + he
+        d = n / FPS
+        if src == "PHOTO":
+            args = ["-loop", "1", "-i", FAC]
             vf = (f"scale=2880:3840:flags=lanczos,crop=2160:3840:360:0,"
-                  f"zoompan=z='{z0}+({z1}-{z0})*on/{nf}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1")
-        elif kind == "h":
-            args = ["-ss", str(inp), "-i", src]
-            vf = f"setpts=(PTS-STARTPTS)/{SP},fps=30,scale=1080:1920:flags=lanczos,setsar=1,unsharp=5:5:0.3:5:5:0.0"
+                  f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1")
         else:
-            args = ["-ss", str(inp), "-i", src]
-            vf = (f"fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,"
-                  f"{zoom},{GR}")
-        out = f"{SEGDIR}{k:02d}.mp4"; lst.append(f"file '{out}'")
-        run(["ffmpeg", "-v", "error", "-y", *args, "-an", "-vf", vf, "-frames:v", str(nf), "-c:v", "libx264",
+            args = ["-ss", f"{max(0, inp - hs / FPS):.3f}", "-i", src]
+            zoom = f"scale=w='trunc(1080*({z0}+({z1}-{z0})*t/{d:.3f})/2)*2':h=-2:eval=frame,crop=1080:1920,setsar=1"
+            vf = f"fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,{zoom},{GR}"
+        out = f"{SEGDIR}{k + 1:02d}.mp4"; files.append(out)
+        run(["ffmpeg", "-v", "error", "-y", *args, "-an", "-vf", vf, "-frames:v", str(n), "-c:v", "libx264",
              "-preset", "ultrafast", "-qp", "0", "-pix_fmt", "yuv420p", "-r", "30", out])
-        print(k, round(st, 2), round(en, 2), nf, os.path.basename(src)[:14], flush=True)
-    open(SEGDIR + "list.txt", "w").write("\n".join(lst) + "\n")
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", SEGDIR + "list.txt", "-c", "copy", OUT + "video_base.mp4"])
+        print(k, TR[k][0], round(st, 2), n, os.path.basename(str(src))[:14], flush=True)
+    # 3) xfade chain
+    ins = []
+    for fl in files: ins += ["-i", fl]
+    parts, prev = [], "0:v"
+    for k in range(len(SHOTS)):
+        name, ov = TR[k]
+        off = (CUTS[k] - ov / 2) / FPS
+        out = f"x{k}"
+        parts.append(f"[{prev}][{k + 1}:v]xfade=transition={name}:duration={ov / FPS:.4f}:offset={off:.4f}[{out}]")
+        prev = out
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(parts), "-map", f"[{prev}]", "-c:v", "libx264",
+         "-preset", "ultrafast", "-qp", "0", "-pix_fmt", "yuv420p", "-r", "30", OUT + "video_tr.mp4"])
 
 # ------------------------------------------------------------------ audio
 def build_voice():
@@ -102,17 +116,18 @@ def build_voice():
 
 def sfx_events():
     ev = [("stop", 0.40, -6), ("pop", T("h4", 11.50), -6), ("impact", T("h5", 13.05), -5),
-          ("whoosh", HOOK_END - 0.08, -8),
-          ("whoosh", T("b1", 3.98), -13), ("whoosh", T("b1", 5.13), -13), ("whoosh", T("b1", 6.33), -13),
+          ("whoosh", HOOK_END - 0.10, -7),
           ("shimmer", T("b2", 24.30), -11), ("shimmer", T("b2", 30.30), -11),
           ("pop", T_ADDR, -8),
-          ("click", T("c", 7.70), -8), ("ding", T("c", 9.00), -10),
-          ("whoosh", T_END - 0.05, -10), ("hit", T_END, -12)]
+          ("click", T("c", 7.70), -8), ("ding", T("c", 9.00), -10)]
+    for k in range(1, len(SHOTS) - 1):                 # soft whooshes on transitions (no ending sounds)
+        if TR[k][0] != "fadewhite":
+            ev.append(("whoosh", CUTS[k] / FPS - 0.12, -15))
     return ev
 
 def build_audio():
     build_voice()
-    run([sys.executable, S + "music_kz.py", OUT + "music.wav", f"{OFFSET:.4f}", str(END_BAR), f"{END_BAR * BAR + 4:.2f}", f"{BPM:.4f}"])
+    run([sys.executable, S + "music_kz.py", OUT + "music.wav", f"{OFFSET:.4f}", "999", f"{VID_END + OFFSET + 2.0:.2f}", f"{BPM:.4f}"])
     SF = S + "sfx/"
     ev = sfx_events()
     args = ["-i", OUT + "voice_raw.wav", "-i", OUT + "music.wav"]
@@ -120,7 +135,7 @@ def build_audio():
     idx = {n: i + 2 for i, n in enumerate(sorted({e[0] for e in ev}))}
     parts = [f"[0:a]highpass=f=80,equalizer=f=3500:t=q:w=1:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,"
              f"loudnorm=I=-16:TP=-2,aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={VID_END:.3f},asplit=2[voc][vsc]",
-             f"[1:a]aformat=channel_layouts=stereo,aresample=48000,volume=-7dB,atrim=0:{VID_END:.3f},afade=t=out:st={VID_END - 0.6:.3f}:d=0.6[mus]",
+             f"[1:a]aformat=channel_layouts=stereo,aresample=48000,volume=-4dB,atrim=0:{VID_END:.3f},afade=t=out:st={VID_END - 2.2:.3f}:d=2.2[mus]",
              "[mus][vsc]sidechaincompress=threshold=0.04:ratio=5:attack=20:release=350[md]"]
     # split each sfx source as many times as used
     from collections import Counter
@@ -159,7 +174,7 @@ def final(dest):
 [v8][end]overlay=(W-w)/2:1030:enable='gte(t,{T_END - 0.05:.2f})'[v9];
 [v9]ass=subs_kz.ass:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p[vout]"""
     L = f"-loop 1 -t {VID_END:.2f} -i"
-    cmd = (f"cd {S} && ffmpeg -v error -y -i {OUT}video_base.mp4 -i sparkle_kz.mov "
+    cmd = (f"cd {S} && ffmpeg -v error -y -i {OUT}video_tr.mp4 -i sparkle_kz.mov "
            f"{L} {G}brand.png {L} {G}plate.png {L} {G}stop.png {L} {G}address.png {L} {G}cta.png {L} {G}endcard.png "
            f"-i {OUT}mix.wav -filter_complex \"{fc}\" -map \"[vout]\" -map 8:a -t {VID_END:.2f} "
            f"-c:v libx264 -preset slow -crf 17 -profile:v high -level 4.2 -maxrate 12M -bufsize 24M -r 30 "

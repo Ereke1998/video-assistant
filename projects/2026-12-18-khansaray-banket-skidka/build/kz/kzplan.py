@@ -67,6 +67,15 @@ SHOTS = [
     (T("c", 14.50),   "PHOTO", 0, 1.0, 1.10),
 ]
 
+# ---- transitions between inserts: (xfade name, overlap frames, even)
+_cyc = ["slideleft", "zoomin", "smoothleft", "slideright", "wipeleft", "fadewhite", "smoothright"]
+TR = []
+for _k in range(len(SHOTS)):
+    if _k == 0: TR.append(("fadewhite", 8))
+    elif _k == len(SHOTS) - 1: TR.append(("zoomin", 8))
+    else: TR.append((_cyc[(_k - 1) % len(_cyc)], 6))
+CUTS = [round(sh[0] * FPS) for sh in SHOTS]       # cut frame of each insert
+
 # overlay times
 T_ADDR = T("c", 4.95)
 T_CTA = T("c", 7.65)
