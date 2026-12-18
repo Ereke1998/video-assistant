@@ -23,18 +23,18 @@ TOT=sum(b-a for _,a,b,_ in P)
 shots=[]; t=0.0; zi=0
 def addsp(a,b):
     global zi
-    n=max(1,round((b-a)/(1.9 if not B else 2.3))); d=(b-a)/n
+    n=max(1,round((b-a)/(3.6 if not B else 2.3))); d=(b-a)/n
     for k in range(n):
         shots.append(("sp",a+k*d,a+(k+1)*d,zi)); zi+=1
 for (a,b,c,ss) in B:
     if a>t+0.05: addsp(t,a)
     shots.append(("br",a,b,c,ss)); t=b
 if TOT>t+.05: addsp(t,TOT)
-ZS=[1.0,1.16]
+ZS=[1.0,1.08]
 def vf_sp(sh):
     _,a,b,zi=sh; z0=ZS[zi%2]; d=b-a
     return (f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,"
-            f"scale=w='1080*({z0}+0.06*t/{d:.3f})':h='1920*({z0}+0.06*t/{d:.3f})':eval=frame:flags=bicubic,"
+            f"scale=w='1080*({z0}+0.0*t/{d:.3f})':h='1920*({z0}+0.0*t/{d:.3f})':eval=frame:flags=bicubic,"
             f"crop=1080:1920:x='(iw-1080)/2':y='(ih-1920)*0.40',setsar=1,fps=60,format=yuv420p")
 def render_shots():
     parts=[]
